@@ -1,0 +1,13 @@
+# profiles.yml
+
+my_databricks_profile:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      schema: dev_schema              # The default schema/database dbt will build into
+      catalog: main                  # Your Unity Catalog name (e.g., main, dev, prod)
+      host: "{{ env_var('DBT_HOST') }}" # Your Databricks Serverless/Cluster Hostname
+      http_path: "{{ env_var('DBT_HTTP_PATH') }}" # The HTTP Path from your SQL Warehouse or Cluster
+      token: "{{ env_var('DBT_TOKEN') }}" # Your Databricks Personal Access Token (PAT)
+      threads: 4                     # Number of concurrent models dbt can run
