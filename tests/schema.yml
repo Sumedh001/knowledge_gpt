@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "A cleaned and staged view of raw order data from the e-commerce source."
+    config:
+      materialized: incremental
+      incremental_strategy: merge
+      unique_key: order_id
+    columns:
+      - name: order_id
+        description: "The primary key for this table."
+        tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: "The current status of the order (e.g., placed, shipped, completed)."
+        tests:
+          - accepted_values:
+              values: ['placed', 'shipped', 'completed', 'returned']
+
+      - name: order_date
+        description: "The date the order was placed."
